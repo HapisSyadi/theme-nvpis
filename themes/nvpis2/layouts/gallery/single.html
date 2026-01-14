@@ -1,0 +1,39 @@
+{{ define "main" }}
+<div class="container mt-4 mb-4">
+    <nav aria-label="breadcrumb" class="breadcrumb-container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ site.BaseURL }}"><i class="fas fa-home"></i> Beranda</a></li>
+            <li class="breadcrumb-item"><a href="{{ .Section | relURL }}">{{ .Section | humanize }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ .Title | truncate 30 }}</li>
+        </ol>
+    </nav>
+
+    <div class="single-article-box" style="background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+        <header class="text-center mb-5">
+            <h1 class="article-title" style="font-size: 2rem; color: var(--primary-color); font-weight: 700; margin-bottom: 15px;">{{ .Title }}</h1>
+            <div class="article-meta justify-content-center" style="display: flex; gap: 20px; color: #777;">
+                 <span class="meta-item"><i class="far fa-calendar-alt"></i> {{ .Date.Format "02 Jan 2006" }}</span>
+            </div>
+        </header>
+
+        <div class="gallery-full-image mb-5 text-center">
+            {{ if .Params.thumbnail }}
+                <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}" style="max-width: 100%; height: auto; display: inline-block; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            {{ else }}
+                {{ $image := .Resources.GetMatch "featured.*" }}
+                {{ if $image }}
+                    <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" style="max-width: 100%; height: auto; display: inline-block; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                {{ end }}
+            {{ end }}
+        </div>
+
+        <div class="article-content" style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8; color: #333;">
+            {{ .Content }}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ .Section | relURL }}" class="btn"><i class="fas fa-arrow-left"></i> Kembali ke Galeri</a>
+        </div>
+    </div>
+</div>
+{{ end }}

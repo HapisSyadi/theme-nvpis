@@ -1,0 +1,62 @@
+<div class="top-bar">
+    <div class="container">
+        <div class="top-contact">
+            <span><i class="fas fa-envelope"></i> inspektorat@kalbarprov.go.id</span>
+            <span style="margin-left: 15px;"><i class="fas fa-phone"></i> {{ site.Params.phone }}</span>
+        </div>
+        <div class="top-social">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="header-main">
+    <div class="container">
+        <a href="{{ "/" | relURL }}" class="logo" style="text-decoration: none;">
+            <img src="{{ "kalbar-logo.png" | relURL }}" alt="Logo Kalbar">
+            <div class="logo-text">
+                <h1>INSPEKTORAT</h1>
+                <span>PROVINSI KALIMANTAN BARAT</span>
+            </div>
+        </a>
+        <div class="header-tools">
+            {{ if site.Params.enableSearch }}
+            <div class="search-icon" style="cursor: pointer;">
+                <i class="fas fa-search fa-lg"></i>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <label class="hamburger">
+            <input type="checkbox">
+            <svg viewBox="0 0 32 32">
+                <path class="line line-top-bottom" d="M27 10 13 10C10 10 5 10 5 10 5 10 0 8.09 0 5 0 1.91 5 0 10 0 15 0 20 0 25 0 25 0 32 1.91 32 5 32 8.09 25 10 20 10 15 10 10 10 5 10"></path>
+                <path class="line" d="M7 16 25 16"></path>
+                <path class="line line-top-bottom" d="M7 21 25 21C25 21 30 23 30 26 30 29.09 25 31 20 31 15 31 10 31 5 31 5 31 0 29.09 0 26 0 22.91 5 21 10 21 15 21 20 21 25 21"></path>
+            </svg>
+        </label>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="{{ "/" | relURL }}" class="nav-link">Beranda</a></li>
+            <li class="nav-item"><a href="{{ "/tentang-kami/" | relURL }}" class="nav-link">Tentang Kami</a></li>
+            <li class="nav-item"><a href="{{ "/layanan-dan-publikasi/" | relURL }}" class="nav-link">Layanan</a></li>
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">Informasi <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ "/informasi-publik/" | relURL }}">Informasi Publik</a></li>
+                    <li><a href="{{ "/berita/" | relURL }}">Berita</a></li>
+                    <li><a href="{{ "/program-kegiatan/" | relURL }}">Program dan Kegiatan</a></li>
+                    <li><a href="{{ "/infografis/" | relURL }}">Infografis</a></li>
+                </ul>
+            </li>
+            <li class="nav-item"><a href="{{ "/album-inspektorat-kalimantan-barat/" | relURL }}" class="nav-link">Album</a></li>
+            <li class="nav-item"><a href="{{ "/faq/" | relURL }}" class="nav-link">FAQ</a></li>
+            <li class="nav-item"><a href="{{ "/kontak/" | relURL }}" class="nav-link">Kontak kami</a></li>
+        </ul>
+    </div>
+</nav>

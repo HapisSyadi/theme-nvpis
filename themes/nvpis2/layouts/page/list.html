@@ -1,0 +1,445 @@
+{{ define "main" }}
+{{ if .IsHome }}
+    <!-- Swiper Slider -->
+    {{ $sliderImages := site.Params.sliders.images }}
+    {{ if $sliderImages }}
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            {{ range $sliderImages }}
+            <div class="swiper-slide">
+                <img src="{{ printf "sliders/%s" .url | relURL }}" alt="Slider Image">
+            </div>
+            {{ end }}
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            var swiper = new Swiper(".mySwiper", {
+                spaceBetween: 0,
+                centeredSlides: true,
+                loop: true,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+            });
+        });
+    </script>
+    {{ else }}
+    <!-- Fallback if no slider images configured -->
+    <section class="hero-section" style="background-image: url('{{ "images/0w8bxwosg5OVPjQwDEgz.jpg" | relURL }}'); background-size: cover; background-position: center; height: 500px; display: flex; align-items: center; justify-content: center;">
+        <div class="hero-overlay" style="background: rgba(0, 51, 102, 0.7); padding: 40px; border-radius: 8px; color: white; text-align: center;">
+            <h2 class="hero-title" style="font-size: 2.5rem; margin-bottom: 1rem;">Selamat Datang di Website Inspektorat</h2>
+            <p>Provinsi Kalimantan Barat</p>
+        </div>
+    </section>
+    {{ end }}
+
+    <section class="container mt-4 mb-4">
+        <h2 class="section-title">Layanan Publik</h2>
+        <div class="layanan-grid">
+            {{ range first 3 (where site.RegularPages "Section" "layanan-dan-publikasi") }}
+            <div class="layanan-card">
+                {{ if .Params.thumbnail }}
+                    <div class="layanan-img">
+                        <a href="{{ .RelPermalink }}">
+                            <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}">
+                        </a>
+                    </div>
+                {{ else }}
+                    {{ $image := .Resources.GetMatch "featured.*" }}
+                    {{ if $image }}
+                        <div class="layanan-img">
+                            <a href="{{ .RelPermalink }}">
+                                <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}">
+                            </a>
+                        </div>
+                    {{ end }}
+                {{ end }}
+                <div class="layanan-body">
+                    <h3 class="layanan-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                    <div class="layanan-desc">
+                        {{ .Summary | plainify | truncate 80 }}
+                    </div>
+                    <a href="{{ .RelPermalink }}" class="btn-layanan">
+                        Tampilkan Selengkapnya <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ "/layanan-dan-publikasi/" | relURL }}" class="btn">Tampilkan Selengkapnya</a>
+        </div>
+    </section>
+
+    <section class="container mt-4 mb-4">
+        <h2 class="section-title">Berita Terbaru</h2>
+        <div class="news-grid">
+            {{ range first 6 (where site.RegularPages "Section" "berita") }}
+            <div class="news-card">
+                <div class="news-img">
+                    {{ if .Params.thumbnail }}
+                        <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}">
+                    {{ else }}
+                        {{ $image := .Resources.GetMatch "featured.*" }}
+                        {{ if $image }}
+                            <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}">
+                        {{ else }}
+                            <div style="width:100%; height:100%; background: #ddd; display:flex; align-items:center; justify-content:center; color:#888;">
+                                <i class="fas fa-newspaper fa-3x"></i>
+                            </div>
+                        {{ end }}
+                    {{ end }}
+                </div>
+                <div class="news-content">
+                    <span class="news-date"><i class="far fa-calendar-alt"></i> {{ .Date.Format "02 Jan 2006" }}</span>
+                    <h3 class="news-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                    <p>{{ .Summary | plainify | truncate 60 }}</p>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ "/berita/" | relURL }}" class="btn">Lihat Semua Berita</a>
+        </div>
+    </section>
+
+    {{ $albumPages := where site.RegularPages "Section" "album-inspektorat-kalimantan-barat" }}
+    {{ if gt (len $albumPages) 0 }}
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-subtitle">ALBUM</span>
+                <h2 class="section-title" style="display: inline-block; border: none;">Album</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="gallery-grid">
+                {{ range first 8 $albumPages }}
+                <a href="{{ .RelPermalink }}" class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        {{ if .Params.thumbnail }}
+                            <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}" loading="lazy">
+                        {{ else }}
+                            {{ $image := .Resources.GetMatch "featured.*" }}
+                            {{ if $image }}
+                                <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
+                            {{ else }}
+                                <!-- Fallback Placeholder -->
+                                <div class="gallery-placeholder">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                            {{ end }}
+                        {{ end }}
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h4 class="gallery-title">{{ .Title }}</h4>
+                                <span class="gallery-date"><i class="far fa-calendar-alt"></i> {{ .Date.Format "02 Jan 2006" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {{ end }}
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{{ "/album-inspektorat-kalimantan-barat/" | relURL }}" class="btn-outline">Lihat Semua Album <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Partners / Related Links Section -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-header text-center mb-4">
+                <h2 class="section-title" style="font-size: 1.5rem; border: none;">Aplikasi & Tautan Terkait</h2>
+                <div class="title-underline" style="margin-bottom: 30px;"></div>
+            </div>
+
+            <div class="partners-grid">
+                <!-- Using placeholders or existing logos. You can replace src with actual logo files later. -->
+                <a href="https://kalbarprov.go.id/" target="_blank" class="partner-item" title="Pemprov Kalbar">
+                    <img src="{{ "kalbar-logo.png" | relURL }}" alt="Pemprov Kalbar">
+                    <span class="partner-name">Pemprov Kalbar</span>
+                </a>
+                <a href="https://www.kpk.go.id/" target="_blank" class="partner-item" title="KPK RI">
+                    <div class="partner-placeholder-icon"><i class="fas fa-building-shield"></i></div>
+                    <span class="partner-name">KPK RI</span>
+                </a>
+                <a href="https://www.bpkp.go.id/" target="_blank" class="partner-item" title="BPKP">
+                    <div class="partner-placeholder-icon"><i class="fas fa-search-dollar"></i></div>
+                    <span class="partner-name">BPKP</span>
+                </a>
+                <a href="https://www.lapor.go.id/" target="_blank" class="partner-item" title="SP4N LAPOR">
+                    <div class="partner-placeholder-icon"><i class="fas fa-bullhorn"></i></div>
+                    <span class="partner-name">SP4N LAPOR!</span>
+                </a>
+                <a href="https://kemendagri.go.id/" target="_blank" class="partner-item" title="Kemendagri">
+                    <div class="partner-placeholder-icon"><i class="fas fa-landmark"></i></div>
+                    <span class="partner-name">Kemendagri</span>
+                </a>
+                <a href="https://inspektorat.kalbarprov.go.id/wbs/" target="_blank" class="partner-item" title="Whistle Blowing System">
+                    <div class="partner-placeholder-icon"><i class="fas fa-user-secret"></i></div>
+                    <span class="partner-name">WBS Kalbar</span>
+                </a>
+                                </div>
+                            </div>
+                        </section>
+                                
+                                {{ else if or (eq .Section "tentang-kami") (eq .Section "TENTANG KAMI") (eq .Section "tentang kami") (eq .Title "TENTANG KAMI") }}    <!-- SIDEBAR LAYOUT FOR PROFIL -->
+    <div class="container mt-4 mb-4">
+        <div class="row profil-wrapper">
+            <!-- Sidebar -->
+            <div class="col-md-3 profil-sidebar-col">
+                <div class="profil-sidebar">
+                    <div class="sidebar-header">
+                        DAFTAR ISI
+                    </div>
+                    <ul class="sidebar-menu">
+                        {{ range .Pages }}
+                        <li>
+                            <a href="#{{ .Title | urlize }}" class="sidebar-link">
+                                <i class="fas fa-chevron-right"></i> {{ .LinkTitle }}
+                            </a>
+                        </li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-md-9 profil-main-col">
+                <div class="profil-intro" style="margin-bottom: 30px;">
+                    <h1 class="section-title" style="margin-bottom: 20px;">{{ .Title }}</h1>
+                    {{ .Content }}
+                </div>
+
+                {{ range .Pages }}
+                <div id="{{ .Title | urlize }}" class="profil-section-block">
+                    <div class="section-header">
+                        <h2>{{ .Title }}</h2>
+                    </div>
+                    <div class="section-content">
+                        {{ .Content }}
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .profil-wrapper { display: flex; flex-wrap: wrap; gap: 0; }
+        .profil-sidebar-col { width: 25%; padding-right: 20px; }
+        .profil-main-col { width: 75%; }
+        
+        @media (max-width: 900px) {
+            .profil-sidebar-col { width: 100%; padding-right: 0; margin-bottom: 30px; }
+            .profil-main-col { width: 100%; }
+            .profil-sidebar { position: static !important; }
+        }
+
+        .profil-sidebar {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            position: sticky;
+            top: 100px;
+            z-index: 90;
+        }
+
+        .sidebar-header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 15px 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-menu { list-style: none; padding: 0; margin: 0; }
+        .sidebar-menu li { border-bottom: 1px solid #eee; }
+        .sidebar-menu li:last-child { border-bottom: none; }
+        
+        .sidebar-link {
+            display: block;
+            padding: 12px 20px;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .sidebar-link i { font-size: 0.8rem; opacity: 0.5; transition: 0.3s; color: var(--secondary-color); }
+        
+        .sidebar-link:hover, .sidebar-link.active {
+            background: #f8f9fa;
+            color: var(--primary-color);
+            padding-left: 25px;
+        }
+        .sidebar-link:hover i { opacity: 1; }
+
+        .profil-section-block {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            overflow: hidden;
+            scroll-margin-top: 120px;
+        }
+
+        .section-header {
+            background: #fff;
+            padding: 20px 30px;
+            border-bottom: 1px solid #f0f0f0;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .section-header h2 { margin: 0; font-size: 1.4rem; color: var(--primary-color); }
+
+        .section-content { padding: 30px; font-size: 1rem; line-height: 1.8; color: #333; }
+        .section-content p { margin-bottom: 1.5em; }
+        .section-content img { max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin: 10px 0; }
+    </style>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.sidebar-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 110,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    });
+    </script>
+{{ else if or (eq .Section "faq") (eq .Section "FAQ") }}
+    <div class="faq-section-wrapper">
+        <div class="container text-center" style="padding-top: 60px; padding-bottom: 40px;">
+            <span class="faq-badge">BANTUAN & DUKUNGAN</span>
+            <h1 class="faq-main-title">Pertanyaan Sering Diajukan</h1>
+        </div>
+
+        <div class="container" style="padding-bottom: 80px;">
+            <div class="faq-masonry" id="faqGrid">
+                {{ range .Pages }}
+                <div class="faq-card-modern">
+                    <div class="faq-card-header" onclick="toggleModernFAQ(this)">
+                        <h3 class="faq-card-title">{{ .Title }}</h3>
+                        <div class="faq-card-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                    <div class="faq-card-body">
+                        <div class="faq-card-content">
+                            {{ .Content }}
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+            
+            <!-- No Results -->
+            <div id="noResults" class="modern-no-results" style="display: none;">
+                <div class="icon-circle">
+                    <i class="fas fa-search-minus"></i>
+                </div>
+                <h3>Tidak ada hasil ditemukan</h3>
+                <p>Coba gunakan kata kunci lain atau jelajahi kategori di atas.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function toggleModernFAQ(header) {
+        const card = header.parentElement;
+        const icon = header.querySelector('.faq-card-icon i');
+        const body = header.nextElementSibling;
+        
+        // Check if already active
+        const isActive = card.classList.contains('active');
+
+        // Close all others
+        document.querySelectorAll('.faq-card-modern.active').forEach(c => {
+            if (c !== card) {
+                c.classList.remove('active');
+                c.querySelector('.faq-card-body').style.maxHeight = null;
+                const i = c.querySelector('.faq-card-icon i');
+                i.classList.remove('fa-minus');
+                i.classList.add('fa-plus');
+            }
+        });
+
+        if (isActive) {
+            card.classList.remove('active');
+            body.style.maxHeight = null;
+            icon.classList.remove('fa-minus');
+            icon.classList.add('fa-plus');
+        } else {
+            card.classList.add('active');
+            body.style.maxHeight = body.scrollHeight + "px";
+            icon.classList.remove('fa-plus');
+            icon.classList.add('fa-minus');
+        }
+    }
+
+    function filterFAQ() {
+        const input = document.getElementById('faqSearch');
+        const filter = input.value.toLowerCase();
+        const grid = document.getElementById('faqGrid');
+        const cards = grid.getElementsByClassName('faq-card-modern');
+        let visibleCount = 0;
+
+        for (let i = 0; i < cards.length; i++) {
+            const title = cards[i].querySelector('.faq-card-title').innerText;
+            if (title.toLowerCase().includes(filter)) {
+                cards[i].style.display = "";
+                visibleCount++;
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+        
+        const noResults = document.getElementById('noResults');
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+    </script>
+
+
+{{ else }}
+    <!-- DEFAULT FALLBACK -->
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ range .Pages }}
+      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+      {{ .Summary }}
+    {{ end }}
+{{ end }}
+{{ end }}

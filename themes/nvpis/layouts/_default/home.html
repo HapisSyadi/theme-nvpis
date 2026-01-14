@@ -1,0 +1,569 @@
+{{ define "main" }}
+
+<!-- Swiper Slider -->
+{{ $sliderImages := site.Params.sliders.images }}
+{{ if $sliderImages }}
+<div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+        {{ range $sliderImages }}
+        <div class="swiper-slide">
+            <img src="{{ printf "sliders/%s" .url | relURL }}" alt="Slider Image">
+            <div class="slider-content">
+                <h2 class="slider-title">Selamat Datang</h2>
+                <p class="slider-subtitle">Di Website Resmi Inspektorat Provinsi Kalimantan Barat</p>
+                <div class="slider-buttons">
+                    <a href="{{ "/tentang-kami/" | relURL }}" class="btn-slider">Profil Selengkapnya</a>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof Swiper !== 'undefined') {
+            var swiper = new Swiper(".mySwiper", {
+                loop: true,
+                speed: 1000,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+            });
+            console.log("Swiper initialized successfully");
+        } else {
+            console.error("Swiper is not defined. Check if the library is loaded in head.html");
+        }
+    });
+</script>
+{{ else }}
+<!-- Fallback if no slider images configured -->
+<section class="hero-section" style="background-image: url('{{ "images/0w8bxwosg5OVPjQwDEgz.jpg" | relURL }}'); background-size: cover; background-position: center; height: 500px; display: flex; align-items: center; justify-content: center;">
+    <div class="hero-overlay" style="background: rgba(0, 51, 102, 0.7); padding: 40px; border-radius: 8px; color: white; text-align: center;">
+        <h2 class="hero-title" style="font-size: 2.5rem; margin-bottom: 1rem;">Selamat Datang di Website Inspektorat</h2>
+        <p>Provinsi Kalimantan Barat</p>
+    </div>
+</section>
+{{ end }}
+
+<!-- About Section -->
+<section id="about" class="about section">
+    <div class="container">
+        <div class="row position-relative">
+            <div class="col-lg-6 about-img">
+                {{ if .Site.Params.welcomeImage }}
+                    <img src="{{ .Site.Params.welcomeImage | relURL }}" class="img-fluid" alt="Welcome Image">
+                {{ else }}
+                     <img src="{{ "img/gubwagub.png" | relURL }}" class="img-fluid" alt="Gub Wagub">
+                {{ end }}
+            </div>
+
+            <div class="col-lg-6">
+                <div class="our-story">
+                    <h4>KATA SAMBUTAN</h4>
+                    <h3>Gubernur & Wakil Gubernur Kalimantan Barat</h3>
+                    <div class="pimpinan-names mb-3">
+                        <p style="font-weight: 700; color: var(--primary-color); font-size: 1.15rem;">Drs. H. Ria Norsan, M.M., M.H dan Krisantus Kurniawan, S.IP., M.Si</p>
+                    </div>
+                    <p class="mb-4" style="color: #444; font-size: 1.05rem; line-height: 1.7; font-style: italic;">"Selamat Datang di Website Resmi Inspektorat Provinsi Kalimantan Barat. Melalui media informasi ini kami berharap masyarakat dapat memperoleh informasi dengan cepat dan akurat sebagai wujud transparansi dan akuntabilitas pemerintah."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Calendar Agenda Section -->
+<section class="agenda-section section" style="padding: 80px 0; background-color: #fff;">
+    <div class="container">
+        <div class="section-header text-center" style="margin-bottom: 60px;">
+            <h2 class="section-title" style="display: inline-block; border: none; padding-left: 0; margin-bottom: 5px;">Kalender Agenda</h2>
+            <div class="title-underline" style="margin: 0 auto;"></div>
+        </div>
+        
+        <div class="agenda-custom-row">
+            <div class="agenda-calendar-part">
+                <div class="calendar-widget">
+                    <div class="calendar-main">
+                        <div class="calendar-header">
+                            <button id="prevMonthBtn" class="calendar-nav-btn"><i class="fas fa-chevron-left"></i></button>
+                            <span id="currentMonthYear" class="current-month-year">...</span>
+                            <button id="nextMonthBtn" class="calendar-nav-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-body">
+                            <div class="calendar-weekdays">
+                                <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+                            </div>
+                            <div id="calendarDays" class="calendar-days">
+                                <!-- Days will be generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agenda-cards-part">
+                <div class="agenda-card-section">
+                    <div class="agenda-tabs-header">
+                        <button class="agenda-tab-btn active" onclick="switchAgendaTab('upcoming')">Agenda Mendatang</button>
+                        <button class="agenda-tab-btn" onclick="switchAgendaTab('finished')">Agenda Selesai</button>
+                    </div>
+                    
+                    <div id="upcoming-list" class="agenda-tab-content active">
+                        <div class="agenda-cards-grid">
+                            <div class="text-center text-muted mt-4">Memuat...</div>
+                        </div>
+                    </div>
+                    
+                    <div id="finished-list" class="agenda-tab-content">
+                        <div class="agenda-cards-grid">
+                            <div class="text-center text-muted mt-4">Memuat...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Agenda Modal Overlay -->
+        <div id="agendaModalOverlay" class="agenda-modal-overlay">
+            <div id="agendaDetailsPanel" class="agenda-details-panel">
+                <button class="agenda-close-btn" onclick="closeAgendaModal()">&times;</button>
+                <div id="agendaModalContent"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const calendarDays = document.getElementById('calendarDays');
+        const currentMonthYear = document.getElementById('currentMonthYear');
+        const prevBtn = document.getElementById('prevMonthBtn');
+        const nextBtn = document.getElementById('nextMonthBtn');
+        
+        const modalOverlay = document.getElementById('agendaModalOverlay');
+        const modalContent = document.getElementById('agendaModalContent');
+        
+        const upcomingList = document.getElementById('upcoming-list');
+        const finishedList = document.getElementById('finished-list');
+        
+        let currentDate = new Date();
+        let agendaData = [];
+
+        // Tab Switcher
+        window.switchAgendaTab = function(tabName) {
+            document.querySelectorAll('.agenda-tab-btn').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.agenda-tab-content').forEach(c => c.classList.remove('active'));
+            
+            if(tabName === 'upcoming') {
+                document.querySelectorAll('.agenda-tab-btn')[0].classList.add('active');
+                document.getElementById('upcoming-list').classList.add('active');
+            } else {
+                document.querySelectorAll('.agenda-tab-btn')[1].classList.add('active');
+                document.getElementById('finished-list').classList.add('active');
+            }
+        }
+
+        // Close modal function
+        window.closeAgendaModal = function() {
+            modalOverlay.classList.remove('active');
+        }
+        
+        if(modalOverlay) {
+            modalOverlay.addEventListener('click', function(e) {
+                if(e.target === modalOverlay) closeAgendaModal();
+            });
+        }
+
+        function fetchAgenda() {
+            fetch('https://awdiv2.kalbarprov.go.id/api/agenda?site=diskominfo.kalbarprov.go.id&limit=100')
+            .then(response => response.json())
+            .then(res => {
+                if(res.data && Array.isArray(res.data)) {
+                    agendaData = res.data;
+                    renderCalendar();
+                    renderSideLists();
+                }
+            })
+            .catch(err => {
+                console.error("Error fetching agenda:", err);
+                upcomingList.innerHTML = '<p class="text-center text-danger">Gagal memuat agenda.</p>';
+                finishedList.innerHTML = '<p class="text-center text-danger">Gagal memuat agenda.</p>';
+            });
+        }
+
+        function renderSideLists() {
+            const now = new Date();
+            // Sort by date (descending for finished, ascending for upcoming)
+            const upcoming = agendaData.filter(item => new Date(item.start) >= now).sort((a,b) => new Date(a.start) - new Date(b.start));
+            const finished = agendaData.filter(item => new Date(item.start) < now).sort((a,b) => new Date(b.start) - new Date(a.start)); // Newest finished first
+
+            populateCardList(upcomingList, upcoming, "Tidak ada agenda mendatang.");
+            populateCardList(finishedList, finished, "Tidak ada agenda yang baru selesai.");
+        }
+
+        function populateCardList(container, items, emptyMsg) {
+            if(items.length === 0) {
+                container.innerHTML = `<p class="text-center text-muted mt-4">${emptyMsg}</p>`;
+                return;
+            }
+            
+            let html = '';
+            items.forEach(item => {
+                const dateObj = new Date(item.start);
+                const dateStr = dateObj.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+                
+                html += `
+                    <div class="agenda-card-item" onclick="showAgendaDetailFromList('${item.title}', '${item.start}', '${item.location}')">
+                        <span class="agenda-card-date"><i class="far fa-calendar-alt"></i> ${dateStr}</span>
+                        <h4 class="agenda-card-title">${item.title}</h4>
+                        <p class="agenda-card-location"><i class="fas fa-map-marker-alt"></i> ${item.location || 'Lokasi tidak tersedia'}</p>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+        
+        // Helper to show modal from list item click
+        window.showAgendaDetailFromList = function(title, start, location) {
+             const dateObj = new Date(start);
+             const dateReadable = dateObj.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+             const time = dateObj.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
+             
+             let html = `<h3 style="margin-bottom:20px; font-weight:800; color:var(--primary-color);">Detail Agenda</h3>`;
+             html += `
+                    <div class="agenda-detail-card">
+                        <div class="agenda-detail-title">${title}</div>
+                        <div class="agenda-detail-info">
+                            <span><i class="far fa-calendar"></i> ${dateReadable}</span>
+                            <span><i class="far fa-clock"></i> ${time} WIB</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${location || '-'}</span>
+                        </div>
+                    </div>
+                `;
+             modalContent.innerHTML = html;
+             modalOverlay.classList.add('active');
+        }
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const lastDate = new Date(year, month + 1, 0).getDate();
+            
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            currentMonthYear.innerText = `${monthNames[month]} ${year}`;
+            
+            let daysHtml = "";
+
+            for(let x = firstDay; x > 0; x--) {
+                daysHtml += `<div class="calendar-day empty"></div>`;
+            }
+
+            for(let i = 1; i <= lastDate; i++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                
+                const eventsForDay = agendaData.filter(item => item.start.startsWith(dateStr));
+                const hasEventClass = eventsForDay.length > 0 ? "has-event" : "";
+                
+                const today = new Date();
+                const isToday = (i === today.getDate() && month === today.getMonth() && year === today.getFullYear()) ? "today" : "";
+
+                daysHtml += `<div class="calendar-day ${isToday} ${hasEventClass}" onclick="showAgenda('${dateStr}')">${i}</div>`;
+            }
+
+            calendarDays.innerHTML = daysHtml;
+        }
+
+        window.showAgenda = function(dateStr) {
+            const events = agendaData.filter(item => item.start.startsWith(dateStr));
+            const dateObj = new Date(dateStr);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateReadable = dateObj.toLocaleDateString('id-ID', options);
+
+            let html = `<h3 style="margin-bottom:20px; font-weight:800; color:var(--primary-color);">Agenda ${dateReadable}</h3>`;
+            
+            if(events.length > 0) {
+                events.forEach(event => {
+                    const time = new Date(event.start).toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
+                    html += `
+                        <div class="agenda-detail-card">
+                            <div class="agenda-detail-title">${event.title}</div>
+                            <div class="agenda-detail-info">
+                                <span><i class="far fa-clock"></i> ${time} WIB</span>
+                                <span><i class="fas fa-map-marker-alt"></i> ${event.location || '-'}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<p class="text-muted text-center" style="padding:40px 0;">Tidak ada agenda kegiatan pada tanggal ini.</p>`;
+            }
+            
+            modalContent.innerHTML = html;
+            modalOverlay.classList.add('active');
+        };
+
+        prevBtn.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        fetchAgenda();
+    });
+</script>
+
+{{ $beritaPages := where site.RegularPages "Section" "berita" }}
+{{ if gt (len $beritaPages) 0 }}
+<section class="container mt-4 mb-4">
+    <h2 class="section-title">Berita Terbaru</h2>
+    <div class="news-grid">
+        {{ range first 6 $beritaPages }}
+        <div class="news-card">
+            <div class="news-img">
+                <a href="{{ .RelPermalink }}">
+                {{ if .Params.thumbnail }}
+                    <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}">
+                {{ else }}
+                    {{ $image := .Resources.GetMatch "featured.*" }}
+                    {{ if $image }}
+                        <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}">
+                    {{ else }}
+                        <!-- Fallback if no specific featured image -->
+                        <div style="width:100%; height:100%; background: #ddd; display:flex; align-items:center; justify-content:center; color:#888;">
+                            <i class="fas fa-newspaper fa-3x"></i>
+                        </div>
+                    {{ end }}
+                {{ end }}
+                </a>
+            </div>
+            <div class="news-content">
+                <span class="news-date"><i class="far fa-calendar-alt"></i> {{ .Date.Format "02 Jan 2006" }}</span>
+                <h3 class="news-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p>{{ .Summary | plainify | truncate 60 }}</p>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{{ "/berita/" | relURL }}" class="btn">Tampilkan Selengkapnya</a>
+    </div>
+</section>
+{{ end }}
+
+{{ $layananPages := where site.RegularPages "Section" "layanan-dan-publikasi" }}
+{{ if gt (len $layananPages) 0 }}
+<section class="container mt-4 mb-4">
+    <h2 class="section-title">Layanan Publik</h2>
+    <div class="layanan-grid">
+        {{ range first 3 $layananPages }}
+        <div class="layanan-card">
+            <div class="layanan-body">
+                <h3 class="layanan-title">{{ .Title }}</h3>
+                <div class="layanan-desc">
+                    {{ .Summary | plainify | truncate 80 }}
+                </div>
+                <a href="{{ .RelPermalink }}" class="btn-layanan">
+                    Tampilkan Selengkapnya <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{{ "/layanan-dan-publikasi/" | relURL }}" class="btn">Lihat Semua Layanan</a>
+    </div>
+</section>
+{{ end }}
+
+
+
+{{ $albumPages := where site.RegularPages "Section" "album-inspektorat-kalimantan-barat" }}
+{{ if gt (len $albumPages) 0 }}
+<section class="container mt-4 mb-4">
+    <h2 class="section-title">Album Foto</h2>
+    
+    <div class="gallery-grid">
+        {{ range first 8 $albumPages }}
+        <div class="gallery-item" onclick="openGalleryModal('{{ .Params.thumbnail | relURL }}', '{{ .Title }}')" style="cursor: pointer;">
+            <div class="gallery-img-wrapper">
+                {{ if .Params.thumbnail }}
+                    <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}" loading="lazy">
+                {{ else }}
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-image"></i>
+                    </div>
+                {{ end }}
+                <div class="gallery-overlay" style="display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-search-plus" style="font-size: 2rem; color: white;"></i>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ "/album-inspektorat-kalimantan-barat/" | relURL }}" class="btn">Lihat Semua Album</a>
+    </div>
+</section>
+
+<!-- Visitor Stats Section -->
+<section class="stats-section section" style="background-color: #f8f9fa; padding: 60px 0;">
+    <div class="container">
+        <div class="section-header text-center" style="margin-bottom: 60px;">
+            <h2 class="section-title" style="display: inline-block; border: none; padding-left: 0; margin-bottom: 5px;">Statistik Pengunjung</h2>
+            <div class="title-underline" style="margin: 0 auto;"></div>
+        </div>
+        <div class="stats-grid-custom">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-today">...</h3>
+                    <p>Hari Ini</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-week">...</h3>
+                    <p>Minggu Ini</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-month">...</h3>
+                    <p>Bulan Ini</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-year">...</h3>
+                    <p>Tahun Ini</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const stats = [
+            { id: 'stat-today', key: 'totalVisitorsToday' },
+            { id: 'stat-week', key: 'totalVisitorsThisWeek' },
+            { id: 'stat-month', key: 'totalVisitorsThisMonth' },
+            { id: 'stat-year', key: 'totalVisitorsThisYear' }
+        ];
+
+        let fetchedData = null;
+        let animated = false;
+
+        function animateCounter(el, target) {
+            let start = 0;
+            const duration = 1500;
+            const step = (target / duration) * 10;
+            
+            const timer = setInterval(() => {
+                start += step;
+                if (start >= target) {
+                    el.innerText = target.toLocaleString('id-ID');
+                    clearInterval(timer);
+                } else {
+                    el.innerText = Math.floor(start).toLocaleString('id-ID');
+                }
+            }, 10);
+        }
+
+        function triggerAnimations() {
+            if (!fetchedData || animated) return;
+            animated = true;
+            stats.forEach(s => {
+                const el = document.getElementById(s.id);
+                if(el && fetchedData[s.key]) {
+                    animateCounter(el, fetchedData[s.key]);
+                }
+            });
+        }
+
+        // Fetch data immediately
+        fetch('https://awdiv2.kalbarprov.go.id/api/analytics/visitors/diskominfo.kalbarprov.go.id')
+        .then(response => response.json())
+        .then(data => {
+            fetchedData = data;
+            // In case section is already visible
+            if (window.scrollY + window.innerHeight > document.querySelector('.stats-section').offsetTop) {
+                triggerAnimations();
+            }
+        })
+        .catch(error => console.error('Error fetching stats:', error));
+
+        // Use Intersection Observer to trigger when visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    triggerAnimations();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) observer.observe(statsSection);
+    });
+</script>
+
+<!-- Partners / Related Links Section -->
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title" style="display: inline-block; border: none; padding-left: 0;">Aplikasi & Tautan Terkait</h2>
+            <div class="title-underline" style="margin: 10px auto 0;"></div>
+        </div>
+
+        <div class="partners-grid">
+            <a href="https://kalbarprov.go.id/" target="_blank" class="partner-item" title="Pemprov Kalbar">
+                <img src="{{ "kalbar-logo.png" | relURL }}" alt="Pemprov Kalbar">
+                <span class="partner-name">Pemprov Kalbar</span>
+            </a>
+            <a href="https://www.kpk.go.id/" target="_blank" class="partner-item" title="KPK RI">
+                <div class="partner-placeholder-icon"><i class="fas fa-building-shield"></i></div>
+                <span class="partner-name">KPK RI</span>
+            </a>
+            <a href="https://www.bpkp.go.id/" target="_blank" class="partner-item" title="BPKP">
+                <div class="partner-placeholder-icon"><i class="fas fa-search-dollar"></i></div>
+                <span class="partner-name">BPKP</span>
+            </a>
+            <a href="https://www.lapor.go.id/" target="_blank" class="partner-item" title="SP4N LAPOR">
+                <div class="partner-placeholder-icon"><i class="fas fa-bullhorn"></i></div>
+                <span class="partner-name">SP4N LAPOR!</span>
+            </a>
+            <a href="https://kemendagri.go.id/" target="_blank" class="partner-item" title="Kemendagri">
+                <div class="partner-placeholder-icon"><i class="fas fa-landmark"></i></div>
+                <span class="partner-name">Kemendagri</span>
+            </a>
+            <a href="https://inspektorat.kalbarprov.go.id/wbs/" target="_blank" class="partner-item" title="Whistle Blowing System">
+                <div class="partner-placeholder-icon"><i class="fas fa-user-secret"></i></div>
+                <span class="partner-name">WBS Kalbar</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+{{ end }}

@@ -1,0 +1,115 @@
+<div class="top-bar">
+    <div class="container">
+        <div class="top-contact">
+            <span><i class="fas fa-envelope"></i> <span class="contact-text">inspektorat@kalbarprov.go.id</span></span>
+            <span style="margin-left: 15px;"><i class="fas fa-phone"></i> <span class="contact-text">{{ site.Params.phone }}</span></span>
+        </div>
+        <div class="top-social">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="header-main">
+    <div class="container">
+        <a href="{{ "/" | relURL }}" class="logo" style="text-decoration: none;">
+            <img src="{{ "kalbar-logo.png" | relURL }}" alt="Logo Kalbar">
+            <div class="logo-text">
+                <h1>INSPEKTORAT</h1>
+                <span>PROVINSI KALIMANTAN BARAT</span>
+            </div>
+        </a>
+        <div class="header-tools">
+            {{ if site.Params.enableSearch }}
+            <div class="search-icon" style="cursor: pointer;">
+                <i class="fas fa-search fa-lg"></i>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="hamburger">
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="toggle">
+                <div class="bar bar--top"></div>
+                <div class="bar bar--middle"></div>
+                <div class="bar bar--bottom"></div>
+            </label>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item"><a href="{{ "/" | relURL }}" class="nav-link">Beranda</a></li>
+            <li class="nav-item"><a href="{{ "/tentang-kami/" | relURL }}" class="nav-link">Tentang Kami</a></li>
+            <li class="nav-item"><a href="{{ "/layanan-dan-publikasi/" | relURL }}" class="nav-link">Layanan</a></li>
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">Informasi <i class="fas fa-chevron-down mobile-dropdown-toggle"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ "/informasi-publik/" | relURL }}">Informasi Publik</a></li>
+                    <li><a href="{{ "/berita/" | relURL }}">Berita</a></li>
+                    <li><a href="{{ "/program-kegiatan/" | relURL }}">Program dan Kegiatan</a></li>
+                    <li><a href="{{ "/infografis/" | relURL }}">Infografis</a></li>
+                </ul>
+            </li>
+            <li class="nav-item"><a href="{{ "/album-inspektorat-kalimantan-barat/" | relURL }}" class="nav-link">Album</a></li>
+            <li class="nav-item"><a href="{{ "/faq/" | relURL }}" class="nav-link">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('nav-menu');
+        
+        if (toggle && menu) {
+            toggle.addEventListener('change', function() {
+                if (this.checked) {
+                    menu.classList.add('active');
+                } else {
+                    menu.classList.remove('active');
+                    // Close all dropdowns when menu is closed
+                    document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            });
+        }
+
+        // Handle dropdowns on mobile
+        const dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
+        dropdownItems.forEach(item => {
+            const link = item.querySelector('.nav-link');
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    // Only prevent default if it's a click to open/close dropdown
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close other dropdowns
+                    dropdownItems.forEach(otherItem => {
+                        if (otherItem !== item) otherItem.classList.remove('active');
+                    });
+                    
+                    item.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close menu when a REAL link is clicked
+        const subMenuLinks = document.querySelectorAll('.dropdown-menu a');
+        const topLevelLinks = document.querySelectorAll('.nav-menu > .nav-item:not(.has-dropdown) > .nav-link');
+        
+        [...subMenuLinks, ...topLevelLinks].forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    toggle.checked = false;
+                    menu.classList.remove('active');
+                }
+            });
+        });
+    });
+</script>

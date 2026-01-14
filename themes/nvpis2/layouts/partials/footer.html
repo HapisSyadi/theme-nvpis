@@ -1,0 +1,157 @@
+<div class="footer">
+    <div class="container">
+        <div class="footer-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+            
+            <!-- Widget 1: Kontak -->
+            <div class="footer-widget">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <img src="{{ "kalbar-logo.png" | relURL }}" alt="Logo Kalbar" style="height: 50px;">
+                    <div class="logo-text" style="color: white;">
+                        <h1 style="font-size: 1.2rem; color: white;">INSPEKTORAT</h1>
+                        <span style="color: rgba(255,255,255,0.7);">PROVINSI KALIMANTAN BARAT</span>
+                    </div>
+                </div>
+                <div class="contact-info" style="font-size: 0.95rem; opacity: 0.9; line-height: 1.8;">
+                    <p><i class="fas fa-map-marker-alt" style="width: 20px; color: var(--secondary-color);"></i> {{ site.Params.address | default "Jalan Sutan Syahrir Nomor 3, Pontianak" }}</p>
+                    <p><i class="fas fa-phone" style="width: 20px; color: var(--secondary-color);"></i> {{ site.Params.phone | default "0561-760282" }}</p>
+                    <p><i class="fas fa-envelope" style="width: 20px; color: var(--secondary-color);"></i> {{ site.Params.email | default "inspektorat@kalbarprov.go.id" }}</p>
+                </div>
+            </div>
+
+            <!-- Widget 2: Sosial Media & Statistik -->
+            <div class="footer-widget">
+                <h3>Sosial Media</h3>
+                <div class="footer-social-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px 10px; margin-bottom: 30px;">
+                    {{ range site.Params.homepage.social.icons }}
+                    {{ if not (in .website "Embed") }}
+                    <a href="{{ .url }}" target="_blank" class="social-item" style="display: flex; align-items: center; gap: 10px; color: white; opacity: 0.9; transition: 0.3s; text-decoration: none;">
+                        <span class="social-icon-box" style="width: 32px; height: 32px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem; flex-shrink: 0;">
+                            <i class="fab fa-{{ .website }}"></i>
+                        </span>
+                        <span style="font-size: 0.9rem; text-transform: capitalize; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ .website }}</span>
+                    </a>
+                    {{ end }}
+                    {{ end }}
+                </div>
+                
+                {{/* Placeholder for Visitor Stats if needed. Currently checking if params exist */}}
+                {{ if site.Params.visitor_stats }}
+                <h3>Statistik Pengunjung</h3>
+                <div class="visitor-stats" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px;">
+                    <!-- Insert visitor counter code here -->
+                    <p>Total Pengunjung: <span id="visitor-count">-</span></p>
+                </div>
+                {{ end }}
+            </div>
+
+            <!-- Widget 3: Peta -->
+            <div class="footer-widget">
+                <h3>Lokasi Kami</h3>
+                <div class="map-container" style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.816954031896!2d109.32031579999999!3d-0.0474172!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d590f0b2379a7%3A0x6015988312bc27b4!2sInspektorat%20Provinsi%20Kalimantan%20Barat!5e0!3m2!1sid!2sid!4v1765264491463!5m2!1sid!2sid" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {{ now.Year }} Inspektorat Provinsi Kalimantan Barat. All Rights Reserved.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" title="Kembali ke atas">
+    <i class="fas fa-arrow-up svgIcon"></i>
+</button>
+
+<!-- Text-to-Speech Button -->
+<div id="ttsContainer" class="tts-container">
+    <button id="ttsBtn" title="Aktifkan Pembaca Layar" class="tts-btn">
+        <i class="fas fa-volume-up"></i>
+    </button>
+    <div id="ttsStatus" class="tts-status">Pembaca Layar: Nonaktif</div>
+</div>
+
+<style>
+    .social-item:hover {
+        opacity: 1 !important;
+        transform: translateX(5px);
+    }
+    .social-item:hover .social-icon-box {
+        background: var(--secondary-color) !important;
+        color: var(--primary-color) !important;
+    }
+
+    /* TTS Button Styles */
+    .tts-container {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .tts-btn {
+        background-color: var(--primary-color, #003366);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+    }
+
+    .tts-btn:hover {
+        transform: scale(1.1);
+        background-color: var(--secondary-color, #fdc800);
+        color: var(--primary-color, #003366);
+    }
+
+    .tts-btn.active {
+        background-color: #28a745; /* Green when active */
+        animation: pulse-green 2s infinite;
+    }
+    
+    .tts-btn.speaking {
+        background-color: #dc3545; /* Red when speaking */
+        animation: pulse-red 1.5s infinite;
+    }
+
+    .tts-status {
+        background-color: rgba(0,0,0,0.8);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .tts-container:hover .tts-status {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    @keyframes pulse-green {
+        0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+    }
+
+    @keyframes pulse-red {
+        0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+</style>

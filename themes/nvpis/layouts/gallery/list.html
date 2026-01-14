@@ -1,0 +1,50 @@
+{{ define "main" }}
+<div class="container mt-4 mb-4">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="breadcrumb-container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ site.BaseURL }}"><i class="fas fa-home"></i> Beranda</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ .Title | humanize | title }}</li>
+        </ol>
+    </nav>
+
+    <h1 class="section-title">{{ .Title }}</h1>
+
+    <div class="gallery-grid">
+        {{ range .Pages }}
+        <div class="gallery-item" onclick="openGalleryModal('{{ .Params.thumbnail | relURL }}', '{{ .Title }}')">
+            <div class="gallery-img-wrapper">
+                {{ if .Params.thumbnail }}
+                    <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}" loading="lazy">
+                {{ else }}
+                    {{ $image := .Resources.GetMatch "featured.*" }}
+                    {{ if $image }}
+                        <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
+                    {{ else }}
+                        <div class="gallery-placeholder">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    {{ end }}
+                {{ end }}
+                <div class="gallery-overlay" style="flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                    <i class="fas fa-search-plus" style="font-size: 2rem; color: white; margin-bottom: 10px;"></i>
+                    <div class="gallery-info" style="transform: none;">
+                        <h3 class="gallery-title">{{ .Title }}</h3>
+                        <a href="{{ .RelPermalink }}" onclick="event.stopPropagation();" style="display: inline-block; margin-top: 10px; background: var(--secondary-color); color: var(--primary-color); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</div>
+
+<style>
+    /* Breadcrumbs Style (Replicated here to ensure visibility if main.css update is pending) */
+    .breadcrumb-container { margin-bottom: 20px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; font-size: 0.9rem; color: #666; }
+    .breadcrumb-item + .breadcrumb-item::before { content: "/"; padding: 0 8px; color: #ccc; }
+    .breadcrumb-item a { color: var(--primary-color); font-weight: 500; }
+    .breadcrumb-item.active { color: #999; }
+</style>
+{{ end }}

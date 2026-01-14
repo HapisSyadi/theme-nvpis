@@ -1,0 +1,12 @@
+[
+  {{ range $index, $page := where .Site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{ if gt $index 0 }},{{ end }}
+  {
+    "title": {{ $page.Title | jsonify }},
+    "permalink": {{ $page.Permalink | jsonify }},
+    "section": {{ $page.Section | title | jsonify }},
+    "summary": {{ $page.Summary | plainify | jsonify }},
+    "content": {{ $page.Plain | jsonify }}
+  }
+  {{ end }}
+]

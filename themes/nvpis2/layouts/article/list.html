@@ -1,0 +1,52 @@
+{{ define "main" }}
+<section class="container mt-4 mb-4">
+    <h1 class="section-title">{{ .Title }}</h1>
+    
+    <div class="news-grid">
+        {{ range .Paginator.Pages }}
+        <div class="news-card">
+            <div class="news-img">
+                {{ if .Params.thumbnail }}
+                    <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .LinkTitle }}">
+                {{ else }}
+                    {{ $image := .Resources.GetMatch "featured.*" }}
+                    {{ if $image }}
+                        <img src="{{ $image.RelPermalink }}" alt="{{ .LinkTitle }}">
+                    {{ else }}
+                        <!-- Fallback if no specific featured image -->
+                        <div style="width:100%; height:100%; background: #f0f2f5; display:flex; align-items:center; justify-content:center; color: var(--primary-color);">
+                            {{ if eq .Type "program-kegiatan" }}
+                                <i class="fas fa-tasks fa-3x"></i>
+                            {{ else }}
+                                <i class="fas fa-newspaper fa-3x"></i>
+                            {{ end }}
+                        </div>
+                    {{ end }}
+                {{ end }}
+            </div>
+            <div class="news-content">
+                <span class="news-date"><i class="far fa-calendar-alt"></i> {{ .Date.Format "02 Jan 2006" }}</span>
+                <h3 class="news-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+                <p>{{ .Summary | plainify | truncate 60 }}</p>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+
+    <!-- Pagination -->
+    {{ if gt .Paginator.TotalPages 1 }}
+    <div class="pagination text-center mt-5" style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+        {{ if .Paginator.HasPrev }}
+        <a href="{{ .Paginator.Prev.URL }}" class="btn" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fas fa-chevron-left"></i> Sebelumnya</a>
+        {{ end }}
+        
+        <span style="font-weight: 600; color: #555;">Halaman {{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }}</span>
+        
+        {{ if .Paginator.HasNext }}
+        <a href="{{ .Paginator.Next.URL }}" class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Selanjutnya <i class="fas fa-chevron-right"></i></a>
+        {{ end }}
+    </div>
+    {{ end }}
+
+</section>
+{{ end }}
